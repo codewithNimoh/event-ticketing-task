@@ -13,5 +13,20 @@
     { "id": 1, "userId": 1, "eventId": 1, "quantity": 2, "status": "booked" },
     { "id": 2, "userId": 2, "eventId": 2, "quantity": 1, "status": "booked" },
     { "id": 3, "userId": 3, "eventId": 1, "quantity": 1, "status": "cancelled" }
+  ],
+  "reviews": [
+    { "id": 1, "userId": 1, "eventId": 1, "rating": 5, "comment": "Amazing event!" },
+    { "id": 2, "userId": 2, "eventId": 2, "rating": 4, "comment": "Great music and vibe." },
+    { "id": 3, "userId": 3, "eventId": 1, "rating": 3, "comment": "Good but could be better." }
+  ],
+  "categories": [
+    { "id": 1, "name": "Technology", "description": "Tech conferences and summits" },
+    { "id": 2, "name": "Music", "description": "Concerts and music nights" },
+    { "id": 3, "name": "Business", "description": "Startup meetups and networking" }
+  ],
+  "products": [
+    { "id": 1, "name": "VIP Pass", "categoryId": 1, "price": 299.99, "stock": 50 },
+    { "id": 2, "name": "Regular Ticket", "categoryId": 2, "price": 99.99, "stock": 200 },
+    { "id": 3, "name": "Early Bird", "categoryId": 3, "price": 49.99, "stock": 100 }
   ]
 }

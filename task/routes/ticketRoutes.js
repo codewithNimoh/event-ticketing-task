@@ -7,11 +7,15 @@ const {
   updateTicket,
   deleteTicket,
 } = require("../controllers/ticketController");
+const { authenticateToken } = require("../../middleware/authMiddleware");
 
+// Public: read routes
 router.get("/", getAllTickets);
 router.get("/:id", getTicketById);
-router.post("/", createTicket);
-router.put("/:id", updateTicket);
-router.delete("/:id", deleteTicket);
+
+// Protected: write routes require authentication
+router.post("/", authenticateToken, createTicket);
+router.put("/:id", authenticateToken, updateTicket);
+router.delete("/:id", authenticateToken, deleteTicket);
 
 module.exports = router;

@@ -1,80 +1,53 @@
-const { store, getNextId } = require("../data");
+const EventService = require("../../services/eventService");
 
-function getAllEvents(req, res) {
-  return res.status(200).json(store.events);
+function getAllEvents(req, res, next) {
+  try {
+    const events = EventService.getAll();
+    return res.status(200).json(events);
+  } catch (err) {
+    next(err);
+  }
 }
 
-function getEventById(req, res) {
-  const id = Number(req.params.id);
-  const event = store.events.find((e) => Number(e.id) === id);
-
-  if (!event) {
-    return res.status(404).json({ error: "Event not found" });
+function getEventById(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const event = EventService.getById(id);
+    return res.status(200).json(event);
+  } catch (err) {
+    next(err);
   }
-
-  return res.status(200).json(event);
 }
 
-function createEvent(req, res) {
-  const { title, venue, date, price, capacity } = req.body;
-
-  if (!title || !venue || !date || price === undefined || capacity === undefined) {
-    return res.status(400).json({
-      error: "title, venue, date, price, and capacity are required",
-    });
+function createEvent(req, res, next) {
+  try {
+    const { title, venue, date, price, capacity } = req.body;
+    const newEvent = EventService.create({ title, venue, date, price, capacity });
+    return res.status(201).json(newEvent);
+  } catch (err) {
+    next(err);
   }
-
-  const newEvent = {
-    id: getNextId(store.events),
-    title,
-    venue,
-    date,
-    price: Number(price),
-    capacity: Number(capacity),
-  };
-
-  store.events.push(newEvent);
-  return res.status(201).json(newEvent);
 }
 
-function updateEvent(req, res) {
-  const id = Number(req.params.id);
-  const index = store.events.findIndex((e) => Number(e.id) === id);
-
-  if (index === -1) {
-    return res.status(404).json({ error: "Event not found" });
+function updateEvent(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const { title, venue, date, price, capacity } = req.body;
+    const updatedEvent = EventService.update(id, { title, venue, date, price, capacity });
+    return res.status(200).json(updatedEvent);
+  } catch (err) {
+    next(err);
   }
-
-  const { title, venue, date, price, capacity } = req.body;
-  if (!title || !venue || !date || price === undefined || capacity === undefined) {
-    return res.status(400).json({
-      error: "title, venue, date, price, and capacity are required",
-    });
-  }
-
-  const updatedEvent = {
-    id: store.events[index].id,
-    title,
-    venue,
-    date,
-    price: Number(price),
-    capacity: Number(capacity),
-  };
-
-  store.events[index] = updatedEvent;
-  return res.status(200).json(updatedEvent);
 }
 
-function deleteEvent(req, res) {
-  const id = Number(req.params.id);
-  const index = store.events.findIndex((e) => Number(e.id) === id);
-
-  if (index === -1) {
-    return res.status(404).json({ error: "Event not found" });
+function deleteEvent(req, res, next) {
+  try {
+    const id = Number(req.params.id);
+    const deleted = EventService.delete(id);
+    return res.status(200).json({ message: "Event deleted", event: deleted });
+  } catch (err) {
+    next(err);
   }
-
-  const [deleted] = store.events.splice(index, 1);
-  return res.status(200).json({ message: "Event deleted", event: deleted });
 }
 
 module.exports = {

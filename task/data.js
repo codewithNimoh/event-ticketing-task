@@ -8,6 +8,9 @@ const store = {
     users: [...(rawData.users || [])],
     events: [...(rawData.events || [])],
     tickets: [...(rawData.tickets || [])],
+    reviews: [...(rawData.reviews || [])],
+    categories: [...(rawData.categories || [])],
+    products: [...(rawData.products || [])],
 };
 function getNextId(items){
     if (!items.length) return 1;
