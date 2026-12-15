@@ -1,8 +1,8 @@
 const express = require("express");
 
-const userRoutes = require("./event-ticketing-task/routes/userRoutes");
-const eventRoutes = require("./event-ticketing-task/routes/eventRoutes");
-const ticketRoutes = require("./event-ticketing-task/routes/ticketRoutes");
+const userRoutes = require("./task/routes/userRoutes");
+const eventRoutes = require("./task/routes/eventRoutes");
+const ticketRoutes = require("./task/routes/ticketRoutes");
 
 const app = express();
 

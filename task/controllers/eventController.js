@@ -1,4 +1,4 @@
-const { store, getNextId } = require("../data/store");
+const { store, getNextId } = require("../data");
 
 function getAllEvents(req, res) {
   return res.status(200).json(store.events);

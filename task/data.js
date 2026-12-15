@@ -1,13 +1,13 @@
-const fs =require("fs");
-const path =require ("path");
+const fs = require("fs");
+const path = require("path");
 
-const dbpath =path.join(__dirname,"..", "db.json");
-const rawdata =JSON.parse(fs.readFileSync(dbpath,"utf-8"));
-//clone into in-memory arrays so restarts restore original db.json data
-const store={
-    users: [...dbpath(rawdata.users || [])],
-    events: [...dbpath(rawdata.events ||[])],
-    tickets: [...dbpath(rawdata.tickets ||[])],
+const dbPath = path.join(__dirname, "db.json");
+const rawData = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
+// clone into in-memory arrays so restarts restore original db.json data
+const store = {
+    users: [...(rawData.users || [])],
+    events: [...(rawData.events || [])],
+    tickets: [...(rawData.tickets || [])],
 };
 function getNextId(items){
     if (!items.length) return 1;
